@@ -1,0 +1,20 @@
+# Vermont Electric Cooperative (VEC): public ArcGIS layers used in this exercise.
+# Found via the ArcGIS item pages and the reliability app's network requests (see README).
+
+customer: vec
+display_name: Vermont Electric Cooperative
+
+# Rough lon/lat box around VEC territory (northern Vermont); used to flag misplaced geometry.
+service_bbox: [-73.6, 44.0, -71.4, 45.1]
+
+layers:
+  poles:
+    url: https://services6.arcgis.com/xcyrEMQ4nxKC9P7Y/arcgis/rest/services/VEC_Online_Viewer/FeatureServer/7
+  transformers:
+    url: https://services6.arcgis.com/xcyrEMQ4nxKC9P7Y/arcgis/rest/services/VEC_Online_Viewer/FeatureServer/3
+  spans_distribution:
+    url: https://services6.arcgis.com/xcyrEMQ4nxKC9P7Y/arcgis/rest/services/VEC_Online_Viewer/FeatureServer/8
+  spans_by_feederid:
+    # Reliability per gs_feeder_id, 2020-01-01 to 2024-12-31.
+    # SAIDI = Total_Five_Year_Cust_Out / TotalMembers, i.e. customer-HOURS over the 5-year window.
+    url: https://services6.arcgis.com/xcyrEMQ4nxKC9P7Y/arcgis/rest/services/VEC_Reliability_Map_Five_Categories_w_Capital_Spend_WFL1/FeatureServer/0

@@ -1,0 +1,103 @@
+{
+  "Pole": {
+    "rows_server": 57892,
+    "rows_pulled": 57892,
+    "rows_output": 57892,
+    "duplicate_ids": 0,
+    "null_rates": {
+      "feeder_id": 0.0723,
+      "height_meters": 0.0866,
+      "age": 0.3167,
+      "load_class": 0.127
+    },
+    "range_violations": {},
+    "geometry": {
+      "null_or_empty": 0,
+      "invalid": 0,
+      "wrong_type": 0,
+      "outside_service_bbox": 0
+    },
+    "feeder_checks": {
+      "feeder_source": {
+        "span_within_3m": 49936,
+        "none": 4184,
+        "nearest_span_within_30m": 3772
+      },
+      "assets_on_more_than_one_feeder": 4034
+    }
+  },
+  "Span": {
+    "rows_server": 55526,
+    "rows_pulled": 55526,
+    "rows_output": 55526,
+    "duplicate_ids": 0,
+    "null_rates": {
+      "length_meters": 0.0,
+      "feeder_id": 0.0152,
+      "saidi": 0.1712,
+      "saifi": 0.1712,
+      "caidi": 0.1712,
+      "placement": 0.0003
+    },
+    "range_violations": {
+      "length_meters": 1
+    },
+    "geometry": {
+      "null_or_empty": 0,
+      "invalid": 0,
+      "wrong_type": 0,
+      "outside_service_bbox": 0
+    },
+    "span_checks": {
+      "length_stated_vs_geometry_median_ratio": 1.0,
+      "length_off_by_more_than_25pct": 13,
+      "caidi_not_equal_saidi_over_saifi_1pct": 0,
+      "spans_with_reliability": 46020,
+      "spans_without_reliability": 9506,
+      "distinct_feeders": 4288,
+      "overhead_km": 3927.3,
+      "underground_km": 615.9
+    },
+    "feeder_checks": {
+      "feeder_source": {
+        "source": 49951,
+        "neighbour_fill_round_1": 2142,
+        "neighbour_fill_round_2": 1099,
+        "none": 843,
+        "neighbour_fill_round_3": 557,
+        "neighbour_fill_round_4": 313,
+        "neighbour_fill_round_5": 211,
+        "neighbour_fill_round_6": 142,
+        "neighbour_fill_round_7": 107,
+        "neighbour_fill_round_8": 73,
+        "neighbour_fill_round_9": 50,
+        "neighbour_fill_round_10": 38
+      }
+    }
+  },
+  "Transformer": {
+    "rows_server": 25070,
+    "rows_pulled": 25070,
+    "rows_output": 25070,
+    "duplicate_ids": 0,
+    "null_rates": {
+      "feeder_id": 0.0002,
+      "rated_kva": 0.0082
+    },
+    "range_violations": {},
+    "geometry": {
+      "null_or_empty": 0,
+      "invalid": 0,
+      "wrong_type": 0,
+      "outside_service_bbox": 0
+    },
+    "feeder_checks": {
+      "feeder_source": {
+        "nearest_span_within_30m": 24613,
+        "own_substation_feeder (circuit level)": 451,
+        "none": 6
+      },
+      "circuit_attribute_agrees_with_span": "24490/24511 (99.9%)"
+    }
+  }
+}

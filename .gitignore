@@ -1,0 +1,23 @@
+# Virtual environments
+rhizome_venv/
+.rhizome_venv/
+
+# Python cache and build files
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (re-created by the scripts)
+data/raw/
+data/processed/
+
+# OS and editor
+.DS_Store
+.vscode/
+.env
+VENV_NAME/
+.rhizome_venv/

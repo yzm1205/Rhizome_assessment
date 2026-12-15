@@ -1,0 +1,76 @@
+# VEC source fields -> Rhizome schema.
+# `field: null` (or leaving a schema column out) means "not provided by the source -> NULL".
+# Transforms live in src/rhizome/transform/transforms.py; `args` carry customer-specific codes.
+
+poles:
+  source: poles
+  target: Pole
+  id: {field: gs_guid}
+  fields:
+    height_meters:
+      field: gs_height              # coded feet: '20'..'95', '>95' (ambiguous -> NULL), '0' placeholder -> NULL
+      transform: feet_to_meters
+    age:
+      field: gs_year_manufactured   # year as text; 0 and future years -> NULL
+      transform: age_from_year
+      args: {min_year: 1900, ref_year: 2026}
+    load_class:
+      field: gs_class               # 1..10, H1..H6; UNK -> NULL
+      transform: str
+      args: {null_values: [UNK]}
+  feeder:                           # poles carry no feeder field: take it from the spans they touch
+    method: lines_within
+    layer: spans_distribution
+    line_field: gs_feeder_id
+    tolerance_m: 3
+    fallback_nearest_m: 30
+    neighbour_fill: &span_fill      # use span ids after the neighbour fill (rules written once, reused below)
+      field: gs_feeder_id
+      circuit: [gs_substation, gs_feeder_number]
+      touch_m: 1
+      max_rounds: 10
+
+transformers:
+  source: transformers
+  target: Transformer
+  id: {field: OBJECTID}             # no GUID on this layer; OBJECTID can change on republish (README)
+  fields:
+    rated_kva:
+      field: gs_rated_kva           # text; 37.5 / 112.5 get rounded because the schema wants int
+      transform: kva
+  feeder:                           # own substation+feeder is circuit-level only; reliability is per gs_feeder_id
+    method: nearest_line
+    layer: spans_distribution
+    line_field: gs_feeder_id
+    max_distance_m: 30
+    check_circuit:                  # cross-check own substation+feeder against the matched span
+      point: [gs_substation, gs_feeder_number]
+      line: [gs_substation, gs_feeder_number]
+    fallback_own_circuit: true      # no span within 30 m -> own substation+feeder, circuit level (e.g. 43-3)
+    neighbour_fill: *span_fill
+
+spans:
+  source: spans_distribution
+  target: Span
+  id: {field: gs_guid}
+  neighbour_fill: *span_fill        # blank gs_feeder_id -> id of touching spans, if they agree and share the circuit
+  join:
+    layer: spans_by_feederid
+    left_on: gs_feeder_id
+    right_on: gs_feeder_id
+    fields: [SAIDI, SAIFI, CAIDI]
+  fields:
+    length_meters:
+      field: gs_line_defined_length # feet (checked against geometry length)
+      transform: feet_to_meters
+    feeder_id:
+      field: gs_feeder_id
+      transform: str
+    saidi: {field: "join:SAIDI", transform: float}
+    saifi: {field: "join:SAIFI", transform: float}
+    caidi: {field: "join:CAIDI", transform: float}
+    placement:
+      field: SubtypePhase           # '1-x' overhead, '3-x' underground
+      transform: placement
+      args:
+        prefix_map: {"1-": Overhead, "3-": Underground}

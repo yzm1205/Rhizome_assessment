@@ -1,0 +1,172 @@
+{
+  "Pole": {
+    "rows_in": 57892,
+    "feeder_multi": 4034,
+    "feeder_assigned": 53708,
+    "feeder_source:span_within_3m": 49936,
+    "feeder_source:None": 4184,
+    "feeder_source:nearest_span_within_30m": 3772,
+    "rows_out": 57892,
+    "fields": {
+      "height_meters": {
+        "source_field": "gs_height",
+        "source_present": 52890,
+        "output_present": 52878,
+        "unparseable_to_null": 12,
+        "unparseable_examples": {
+          "0": 7,
+          ">95": 5
+        }
+      },
+      "age": {
+        "source_field": "gs_year_manufactured",
+        "source_present": 44985,
+        "output_present": 39555,
+        "unparseable_to_null": 5430,
+        "unparseable_examples": {
+          "UNK": 2958,
+          "Unk": 2455,
+          "4": 3,
+          "156": 2,
+          "198": 1,
+          "Unkno": 1,
+          "1012": 1,
+          "1076": 1
+        }
+      },
+      "load_class": {
+        "source_field": "gs_class",
+        "source_present": 50738,
+        "output_present": 50540,
+        "unparseable_to_null": 198,
+        "unparseable_examples": {
+          "UNK": 198
+        }
+      },
+      "feeder_id": {
+        "source_field": "spatial:spans_distribution",
+        "output_present": 53708
+      }
+    },
+    "extra_columns": [
+      "gs_facility_id",
+      "gs_attaching",
+      "OBJECTID",
+      "gs_subtype_cd"
+    ]
+  },
+  "Transformer": {
+    "rows_in": 25070,
+    "circuit_compared": 24511,
+    "circuit_agree": 24490,
+    "feeder_filled_from_own_circuit": 451,
+    "feeder_assigned": 25064,
+    "feeder_source:nearest_span_within_30m": 24613,
+    "feeder_source:own_substation_feeder (circuit level)": 451,
+    "feeder_source:nan": 6,
+    "rows_out": 25070,
+    "fields": {
+      "rated_kva": {
+        "source_field": "gs_rated_kva",
+        "source_present": 24866,
+        "output_present": 24864,
+        "unparseable_to_null": 2,
+        "unparseable_examples": {
+          "?": 2
+        }
+      },
+      "feeder_id": {
+        "source_field": "spatial:spans_distribution",
+        "output_present": 25064
+      }
+    },
+    "extra_columns": [
+      "gs_impedance",
+      "gs_substation",
+      "gs_feeder_number",
+      "gs_subtype_cd"
+    ]
+  },
+  "Span": {
+    "rows_in": 55526,
+    "feeder_source:source": 49951,
+    "feeder_source:neighbour_fill_round_1": 2142,
+    "feeder_source:neighbour_fill_round_2": 1099,
+    "feeder_source:none": 843,
+    "feeder_source:neighbour_fill_round_3": 557,
+    "feeder_source:neighbour_fill_round_4": 313,
+    "feeder_source:neighbour_fill_round_5": 211,
+    "feeder_source:neighbour_fill_round_6": 142,
+    "feeder_source:neighbour_fill_round_7": 107,
+    "feeder_source:neighbour_fill_round_8": 73,
+    "feeder_source:neighbour_fill_round_9": 50,
+    "feeder_source:neighbour_fill_round_10": 38,
+    "join_right_duplicate_keys": 0,
+    "join_rows_with_key": 54683,
+    "join_rows_matched": 46020,
+    "join_right_keys_unused": 21,
+    "rows_out": 55526,
+    "fields": {
+      "length_meters": {
+        "source_field": "gs_line_defined_length",
+        "source_present": 55526,
+        "output_present": 55526,
+        "unparseable_to_null": 0,
+        "unparseable_examples": {}
+      },
+      "feeder_id": {
+        "source_field": "gs_feeder_id",
+        "source_present": 54683,
+        "output_present": 54683,
+        "unparseable_to_null": 0,
+        "unparseable_examples": {}
+      },
+      "saidi": {
+        "source_field": "join:SAIDI",
+        "source_present": 46020,
+        "output_present": 46020,
+        "unparseable_to_null": 0,
+        "unparseable_examples": {}
+      },
+      "saifi": {
+        "source_field": "join:SAIFI",
+        "source_present": 46020,
+        "output_present": 46020,
+        "unparseable_to_null": 0,
+        "unparseable_examples": {}
+      },
+      "caidi": {
+        "source_field": "join:CAIDI",
+        "source_present": 46020,
+        "output_present": 46020,
+        "unparseable_to_null": 0,
+        "unparseable_examples": {}
+      },
+      "placement": {
+        "source_field": "SubtypePhase",
+        "source_present": 55512,
+        "output_present": 55512,
+        "unparseable_to_null": 0,
+        "unparseable_examples": {}
+      }
+    },
+    "extra_columns": [
+      "gs_subtype_cd",
+      "gs_substation",
+      "gs_feeder_number",
+      "gs_phase",
+      "gs_conductor_a",
+      "gs_conductor_b",
+      "gs_conductor_c",
+      "gs_conductor_n",
+      "gs_conductor_a_type",
+      "gs_conductor_b_type",
+      "gs_conductor_c_type",
+      "gs_conductor_n_type",
+      "gs_operating_voltage",
+      "gs_is_transmission",
+      "OBJECTID",
+      "Shape__Length"
+    ]
+  }
+}
